@@ -55,6 +55,14 @@ JNIEXPORT void JNICALL Java_org_rocstreaming_roctoolkit_RocReceiver_nativeUnlink
 JNIEXPORT void JNICALL Java_org_rocstreaming_roctoolkit_RocReceiver_nativeReadFloats
   (JNIEnv *, jobject, jlong, jfloatArray);
 
+/*
+ * Class:     org_rocstreaming_roctoolkit_RocReceiver
+ * Method:    nativeQuery
+ * Signature: (JI)Lorg/rocstreaming/roctoolkit/RocReceiverMetrics;
+ */
+JNIEXPORT jobject JNICALL Java_org_rocstreaming_roctoolkit_RocReceiver_nativeQuery
+  (JNIEnv *, jobject, jlong, jint);
+
 #ifdef __cplusplus
 }
 #endif

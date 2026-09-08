@@ -55,6 +55,14 @@ JNIEXPORT void JNICALL Java_org_rocstreaming_roctoolkit_RocSender_nativeUnlink
 JNIEXPORT void JNICALL Java_org_rocstreaming_roctoolkit_RocSender_nativeWriteFloats
   (JNIEnv *, jobject, jlong, jfloatArray);
 
+/*
+ * Class:     org_rocstreaming_roctoolkit_RocSender
+ * Method:    nativeQuery
+ * Signature: (JI)Lorg/rocstreaming/roctoolkit/RocSenderMetrics;
+ */
+JNIEXPORT jobject JNICALL Java_org_rocstreaming_roctoolkit_RocSender_nativeQuery
+  (JNIEnv *, jobject, jlong, jint);
+
 #ifdef __cplusplus
 }
 #endif

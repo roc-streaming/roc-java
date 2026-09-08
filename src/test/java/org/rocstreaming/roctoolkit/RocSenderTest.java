@@ -286,4 +286,27 @@ public class RocSenderTest extends BaseTest {
         }
     }
 
+    @Test
+    public void testQuery() throws Exception {
+        try (RocSender sender = new RocSender(context, CONFIG)) {
+            sender.connect(Slot.DEFAULT, Interface.AUDIO_SOURCE, new Endpoint("rtp+rs8m://127.0.0.1:10001"));
+            RocSenderMetrics metrics = sender.query(Slot.DEFAULT);
+            assertNotNull(metrics);
+            assertEquals(0, metrics.getConnectionCount());
+            assertNotNull(metrics.getConnectionMetrics());
+            assertEquals(0, metrics.getConnectionMetrics().length);
+        }
+    }
+
+    @Test
+    public void testInvalidQuery() throws Exception {
+        try (RocSender sender = new RocSender(context, CONFIG)) {
+            Slot slot = new Slot(1);
+            sender.connect(slot, Interface.AUDIO_SOURCE, new Endpoint("rtp+rs8m://127.0.0.1:10001"));
+            assertThrows(IllegalArgumentException.class, () -> sender.query(null));
+            sender.unlink(slot);
+            assertThrows(RocException.class, () -> sender.query(slot));
+        }
+    }
+
 }

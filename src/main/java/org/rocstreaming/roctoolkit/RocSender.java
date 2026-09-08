@@ -358,6 +358,34 @@ public class RocSender extends NativeObject {
         nativeWriteFloats(getPtr(), samples);
     }
 
+    /**
+     * Query sender slot metrics.
+     *
+     * @param slot   specifies the sender slot to query.
+     * @return       sender metrics for the specified slot.
+     *
+     * @throws IllegalArgumentException   if the arguments are invalid.
+     * @throws RocException               if the slot does not exist or operation failed.
+     */
+    public RocSenderMetrics query(Slot slot) throws RocException {
+        Check.notNull(slot, "Slot");
+
+        try {
+            LOGGER.log(Level.FINE, "entering RocSender.query(), ptr={0}, slot={1}",
+                    new Object[]{toHex(getPtr()), slot});
+
+            RocSenderMetrics metrics = nativeQuery(getPtr(), slot.getValue());
+
+            LOGGER.log(Level.FINE, "leaving RocSender.query(), ptr={0}, metrics={1}",
+                    new Object[]{toHex(getPtr()), metrics});
+            return metrics;
+        } catch (Exception exc) {
+            LOGGER.log(Level.SEVERE, "exception in RocSender.query(), ptr={0}, exception={1}",
+                    new Object[]{toHex(getPtr()), exc});
+            throw exc;
+        }
+    }
+
     private static native long nativeOpen(long contextPtr, RocSenderConfig config) throws RocException;
     private static native void nativeClose(long senderPtr);
 
@@ -366,4 +394,5 @@ public class RocSender extends NativeObject {
     private native void nativeUnlink(long senderPtr, int slot) throws RocException;
 
     private native void nativeWriteFloats(long senderPtr, float[] samples) throws RocException;
+    private native RocSenderMetrics nativeQuery(long senderPtr, int slot) throws RocException;
 }

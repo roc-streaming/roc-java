@@ -262,4 +262,27 @@ public class RocReceiverTest extends BaseTest {
             assertEquals("Invalid samples: must not be null", exception.getMessage());
         }
     }
+
+    @Test
+    public void testQuery() throws Exception {
+        try (RocReceiver receiver = new RocReceiver(context, CONFIG)) {
+            receiver.bind(Slot.DEFAULT, Interface.AUDIO_SOURCE, new Endpoint("rtp+rs8m://0.0.0.0:0"));
+            RocReceiverMetrics metrics = receiver.query(Slot.DEFAULT);
+            assertNotNull(metrics);
+            assertEquals(0, metrics.getConnectionCount());
+            assertNotNull(metrics.getConnectionMetrics());
+            assertEquals(0, metrics.getConnectionMetrics().length);
+        }
+    }
+
+    @Test
+    public void testInvalidQuery() throws Exception {
+        try (RocReceiver receiver = new RocReceiver(context, CONFIG)) {
+            Slot slot = new Slot(1);
+            receiver.bind(slot, Interface.AUDIO_SOURCE, new Endpoint("rtp+rs8m://127.0.0.1:0"));
+            assertThrows(IllegalArgumentException.class, () -> receiver.query(null));
+            receiver.unlink(slot);
+            assertThrows(RocException.class, () -> receiver.query(slot));
+        }
+    }
 }

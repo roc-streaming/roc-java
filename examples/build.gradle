@@ -1,0 +1,34 @@
+plugins {
+    id "application"
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    implementation rootProject
+}
+
+tasks.register("runSender", JavaExec) {
+    group = "Examples"
+    description = "Runs the sine wave sender example"
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = "org.rocstreaming.roctoolkit.examples.SenderSineWave"
+    systemProperty "java.library.path", "${rootProject.projectDir}/libs"
+    dependsOn ":copyNativeReleaseDeps"
+}
+
+tasks.register("runReceiver", JavaExec) {
+    group = "Examples"
+    description = "Runs the receiver example"
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = "org.rocstreaming.roctoolkit.examples.Receiver"
+    systemProperty "java.library.path", "${rootProject.projectDir}/libs"
+    dependsOn ":copyNativeReleaseDeps"
+}

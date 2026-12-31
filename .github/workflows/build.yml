@@ -194,7 +194,27 @@ jobs:
       - name: Install system dependencies
         run: scripts/android/install_dependencies.sh
 
+      - name: Get roc-toolkit commit
+        id: roc-toolkit
+        run: |
+          commit=$(git ls-remote https://github.com/roc-streaming/roc-toolkit.git "refs/heads/${ROC_REVISION}" | awk '{print $1}')
+          if [ -z "$commit" ]; then
+            commit=$(git ls-remote https://github.com/roc-streaming/roc-toolkit.git "${ROC_REVISION}^{}" | awk '{print $1}')
+          fi
+          if [ -z "$commit" ]; then
+            commit=$(git ls-remote https://github.com/roc-streaming/roc-toolkit.git "${ROC_REVISION}" | awk '{print $1}')
+          fi
+          echo "commit=${commit:-${ROC_REVISION}}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache libroc
+        id: cache-libroc
+        uses: actions/cache@v4
+        with:
+          path: android/build/libroc
+          key: libroc-android-osx-${{ runner.os }}-ndk${{ matrix.ndk }}-api${{ matrix.api }}-${{ steps.roc-toolkit.outputs.commit }}
+
       - name: Build Roc
+        if: steps.cache-libroc.outputs.cache-hit != 'true'
         run: scripts/android/build_roc.sh
 
       - name: Build bindings

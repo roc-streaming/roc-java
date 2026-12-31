@@ -1,4 +1,4 @@
 rootProject.name = 'roc-java'
 
-include ":commons", ":roc_jni"
+include ":commons", ":roc_jni", ":examples"
 includeBuild "cmake-library"
